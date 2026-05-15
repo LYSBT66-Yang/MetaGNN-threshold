@@ -1,0 +1,162 @@
+{
+  "experiment": "efficiency",
+  "train_target": "p",
+  "num_graphs": 60,
+  "eval_graphs": 6,
+  "avg_mc_seconds": 1.2452200888882443,
+  "avg_model_seconds": 0.001382955556942357,
+  "total_mc_seconds": 22.413961599988397,
+  "total_model_seconds": 0.024893200024962425,
+  "speedup": 900.4049932315695,
+  "records": [
+    {
+      "graph_index": 0,
+      "alpha": 0.6,
+      "mc_seconds": 1.3560018000134733,
+      "model_seconds": 0.001437300001271069,
+      "true_threshold": 0.00536612109523387,
+      "pred_threshold": 0.01223340043244069
+    },
+    {
+      "graph_index": 0,
+      "alpha": 0.8,
+      "mc_seconds": 1.4163235000160057,
+      "model_seconds": 0.0015404000005219132,
+      "true_threshold": 0.003827184240937532,
+      "pred_threshold": 0.009137374542761558
+    },
+    {
+      "graph_index": 0,
+      "alpha": 1.0,
+      "mc_seconds": 1.4895970999787096,
+      "model_seconds": 0.0017470000020693988,
+      "true_threshold": 0.0033005558843477107,
+      "pred_threshold": 0.007051940324760091
+    },
+    {
+      "graph_index": 1,
+      "alpha": 0.6,
+      "mc_seconds": 1.1499623999989126,
+      "model_seconds": 0.0011604000173974782,
+      "true_threshold": 0.010748679898861462,
+      "pred_threshold": 0.008292606216401738
+    },
+    {
+      "graph_index": 1,
+      "alpha": 0.8,
+      "mc_seconds": 1.234326699981466,
+      "model_seconds": 0.001153800025349483,
+      "true_threshold": 0.007915941327768555,
+      "pred_threshold": 0.005949985490683831
+    },
+    {
+      "graph_index": 1,
+      "alpha": 1.0,
+      "mc_seconds": 1.2916409999888856,
+      "model_seconds": 0.0011528999893926084,
+      "true_threshold": 0.005068312681913791,
+      "pred_threshold": 0.004740152778073096
+    },
+    {
+      "graph_index": 2,
+      "alpha": 0.6,
+      "mc_seconds": 1.0978943000081927,
+      "model_seconds": 0.0014024999982211739,
+      "true_threshold": 0.021384094926900295,
+      "pred_threshold": 0.014146376078070686
+    },
+    {
+      "graph_index": 2,
+      "alpha": 0.8,
+      "mc_seconds": 1.1732722999877296,
+      "model_seconds": 0.0012472000089474022,
+      "true_threshold": 0.015872675950342252,
+      "pred_threshold": 0.010426592277871098
+    },
+    {
+      "graph_index": 2,
+      "alpha": 1.0,
+      "mc_seconds": 1.166882000019541,
+      "model_seconds": 0.0012423000007402152,
+      "true_threshold": 0.011902593974897423,
+      "pred_threshold": 0.008243280007588215
+    },
+    {
+      "graph_index": 3,
+      "alpha": 0.6,
+      "mc_seconds": 1.244216699997196,
+      "model_seconds": 0.00120749999769032,
+      "true_threshold": 0.009032929407678704,
+      "pred_threshold": 0.006480345399997157
+    },
+    {
+      "graph_index": 3,
+      "alpha": 0.8,
+      "mc_seconds": 1.3212358000164386,
+      "model_seconds": 0.0015327000000979751,
+      "true_threshold": 0.006958604406903553,
+      "pred_threshold": 0.004491203602935342
+    },
+    {
+      "graph_index": 3,
+      "alpha": 1.0,
+      "mc_seconds": 1.334431900002528,
+      "model_seconds": 0.0013626999862026423,
+      "true_threshold": 0.005516920113218893,
+      "pred_threshold": 0.0032540578932699097
+    },
+    {
+      "graph_index": 4,
+      "alpha": 0.6,
+      "mc_seconds": 1.1489291000179946,
+      "model_seconds": 0.0013928999833296984,
+      "true_threshold": 0.018277533354825556,
+      "pred_threshold": 0.012387504694107722
+    },
+    {
+      "graph_index": 4,
+      "alpha": 0.8,
+      "mc_seconds": 1.1657445000018924,
+      "model_seconds": 0.0012249000137671828,
+      "true_threshold": 0.013493384248740995,
+      "pred_threshold": 0.009044731956446202
+    },
+    {
+      "graph_index": 4,
+      "alpha": 1.0,
+      "mc_seconds": 1.2550998000078835,
+      "model_seconds": 0.0013578999787569046,
+      "true_threshold": 0.011411468559815438,
+      "pred_threshold": 0.007053625379741079
+    },
+    {
+      "graph_index": 5,
+      "alpha": 0.6,
+      "mc_seconds": 1.1376465999928769,
+      "model_seconds": 0.0012449999921955168,
+      "true_threshold": 0.0131685450630442,
+      "pred_threshold": 0.012893541831717571
+    },
+    {
+      "graph_index": 5,
+      "alpha": 0.8,
+      "mc_seconds": 1.2157883999752812,
+      "model_seconds": 0.001612500025657937,
+      "true_threshold": 0.008085801948088087,
+      "pred_threshold": 0.00988028020070947
+    },
+    {
+      "graph_index": 5,
+      "alpha": 1.0,
+      "mc_seconds": 1.21496769998339,
+      "model_seconds": 0.0018733000033535063,
+      "true_threshold": 0.007905180243096832,
+      "pred_threshold": 0.0078939939442139
+    }
+  ],
+  "figure_files": [
+    "runs\\sir_threshold_1000\\exp2_efficiency_n60_h128_e120\\experiment2_time_comparison.png",
+    "runs\\sir_threshold_1000\\exp2_efficiency_n60_h128_e120\\experiment2_time_comparison.pdf",
+    "runs\\sir_threshold_1000\\exp2_efficiency_n60_h128_e120\\experiment2_time_comparison.json"
+  ]
+}

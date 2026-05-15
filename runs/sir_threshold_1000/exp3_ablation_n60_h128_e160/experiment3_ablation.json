@@ -1,0 +1,80 @@
+{
+  "experiment": "ablation",
+  "records": [
+    {
+      "name": "\u7d27\u51d1\u7edf\u8ba1\u7279\u5f81",
+      "feature_mode": "compact",
+      "ranking_weight": 0.1,
+      "spacing_weight": 0.05,
+      "global_mae": 0.0027311112263659443,
+      "global_rmse": 0.0036923787406126893,
+      "global_r2": 0.4576890544474671,
+      "global_pearson": 0.7438512806126575
+    },
+    {
+      "name": "\u65e0alpha\u4ea4\u4e92\u7279\u5f81",
+      "feature_mode": "no_interactions",
+      "ranking_weight": 0.2,
+      "spacing_weight": 0.1,
+      "global_mae": 0.003939668155555292,
+      "global_rmse": 0.005109624172954,
+      "global_r2": -0.03851745854505206,
+      "global_pearson": 0.6008607583638838
+    },
+    {
+      "name": "\u5b8c\u6574\u6a21\u578b",
+      "feature_mode": "full",
+      "ranking_weight": 0.35,
+      "spacing_weight": 0.2,
+      "global_mae": 0.004195464476209262,
+      "global_rmse": 0.00537652558683621,
+      "global_r2": -0.14984505086186473,
+      "global_pearson": 0.6237542643247805
+    },
+    {
+      "name": "\u65e0alpha\u6761\u4ef6\u7279\u5f81",
+      "feature_mode": "no_alpha",
+      "ranking_weight": 0.0,
+      "spacing_weight": 0.0,
+      "global_mae": 0.004267046401517203,
+      "global_rmse": 0.005568192157318324,
+      "global_r2": -0.2332874580484825,
+      "global_pearson": 0.46049751766234476
+    },
+    {
+      "name": "no_epidemic_params",
+      "feature_mode": "no_epidemic",
+      "ranking_weight": 0.1,
+      "spacing_weight": 0.05,
+      "global_mae": 0.004552540484123303,
+      "global_rmse": 0.0060654336857588155,
+      "global_r2": -0.4633883865657915,
+      "global_pearson": 0.43715971926676067
+    },
+    {
+      "name": "\u65e0\u6392\u5e8f\u7ea6\u675f",
+      "feature_mode": "full",
+      "ranking_weight": 0.0,
+      "spacing_weight": 0.0,
+      "global_mae": 0.00475158113969169,
+      "global_rmse": 0.0059393724651178904,
+      "global_r2": -0.40319170565360984,
+      "global_pearson": 0.5542408457704306
+    },
+    {
+      "name": "no_topology_mobility",
+      "feature_mode": "no_topology",
+      "ranking_weight": 0.1,
+      "spacing_weight": 0.05,
+      "global_mae": 0.006908173206528551,
+      "global_rmse": 0.01012578314358108,
+      "global_r2": -3.0784311085484912,
+      "global_pearson": 0.24858965557534937
+    }
+  ],
+  "figure_files": [
+    "runs\\sir_threshold_1000\\exp3_ablation_n60_h128_e160\\experiment3_ablation.png",
+    "runs\\sir_threshold_1000\\exp3_ablation_n60_h128_e160\\experiment3_ablation.pdf",
+    "runs\\sir_threshold_1000\\exp3_ablation_n60_h128_e160\\experiment3_ablation.json"
+  ]
+}

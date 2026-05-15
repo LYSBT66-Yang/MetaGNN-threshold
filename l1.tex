@@ -1,0 +1,106 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{ctex}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+
+\title{阈值定义与模型预测方法}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\subsection{阈值定义与模型预测方法}
+
+本文分别考虑耦合强度阈值与迁移概率阈值两类临界参数，并采用“随机仿真生成监督标签、图神经网络学习阈值映射”的方式完成预测。具体而言，首先基于元种群传播动力学仿真获得经验阈值标签，随后利用图神经网络从网络结构特征与传播动力学特征中学习临界参数的非线性映射关系。
+
+\subsubsection{耦合强度阈值的定义}
+
+对于给定的元种群网络，首先在预设区间内对耦合强度 $\alpha$ 进行扫描，并在每一个 $\alpha$ 取值下执行多次独立随机仿真。记节点 $i$ 在耦合强度 $\alpha$ 下的峰值感染比例为 $\mathrm{Peak}_i(\alpha)$，爆发概率为 $P_{\mathrm{outbreak},i}(\alpha)$。为了刻画系统在相变邻域内所表现出的“波动增强且爆发概率接近 $0.5$”这一统计特征，本文定义节点 $i$ 的临界性指标为
+\begin{equation}
+I_i(\alpha)
+=
+\mathrm{Std}\!\big[\mathrm{Peak}_i(\alpha)\big]
+\cdot
+\max\Bigl\{0,\,
+1-2\bigl|P_{\mathrm{outbreak},i}(\alpha)-0.5\bigr|
+\Bigr\}.
+\end{equation}
+
+其中，$\mathrm{Std}[\cdot]$ 表示多次随机仿真结果的标准差。由此，将使得该指标取得最大值的耦合强度定义为节点 $i$ 的临界耦合强度，即
+\begin{equation}
+\alpha_i
+=
+\arg\max_{\alpha} I_i(\alpha).
+\end{equation}
+
+在得到所有节点的临界耦合强度后，进一步取其平均值，作为网络层面的全局耦合强度阈值：
+\begin{equation}
+\alpha_{\mathrm{global}}
+=
+\frac{1}{N}\sum_{i=1}^{N}\alpha_i,
+\end{equation}
+其中，$N$ 表示网络中的节点总数。
+
+在模型训练阶段，以上述仿真得到的节点阈值 $\alpha_i$ 与全局阈值 $\alpha_{\mathrm{global}}$ 作为监督标签，训练图神经网络学习从网络结构与动力学统计量到临界耦合强度的映射关系。
+
+\subsubsection{迁移概率阈值的定义}
+
+对于 Figure~3A 所对应的任务，本文固定耦合强度 $\alpha$，扫描迁移概率 $p$，并记录传播过程结束后最终非无知社区比例，记为
+\begin{equation}
+y(p;\alpha).
+\end{equation}
+
+为了从相变曲线中提取经验临界迁移概率，本文首先记曲线前段若干采样点的平均值为基线 $y_{\mathrm{base}}$，记曲线后段若干采样点的平均值为平台值 $y_{\mathrm{plat}}$。在此基础上，定义阈值高度为
+\begin{equation}
+y_c
+=
+y_{\mathrm{base}}
++
+0.2\bigl(y_{\mathrm{plat}}-y_{\mathrm{base}}\bigr).
+\end{equation}
+
+进一步地，将相变曲线首次达到该阈值高度时所对应的迁移概率定义为经验临界迁移概率，即
+\begin{equation}
+p_c(\alpha)
+=
+\min\{\,p:\; y(p;\alpha)\ge y_c\,\}.
+\end{equation}
+
+该定义能够较好地反映系统从局域传播状态向跨社区全局传播状态转变时的起跳位置，因此可将其视为给定耦合强度条件下的经验相变点。
+
+\subsubsection{模型对迁移概率阈值的预测}
+
+在迁移概率阈值预测任务中，模型不再预测统一的耦合强度阈值，而是直接学习条件阈值 $p_c(\alpha)$。也就是说，在给定网络结构以及耦合强度 $\alpha$ 的条件下，模型输出使系统发生全局级联传播所需的临界迁移概率。
+
+具体而言，模型输入包括网络结构统计特征、节点与边的传播动力学统计特征，以及耦合强度 $\alpha$ 及其与图特征之间的交互项。模型回归头首先输出一个实值变量 $z$，再通过 Sigmoid 函数将其映射到区间 $(0,1)$，即
+\begin{equation}
+u=\sigma(z).
+\end{equation}
+
+考虑到迁移概率 $p$ 通常跨越多个数量级，本文进一步在对数空间内完成阈值映射。设迁移概率搜索区间为 $[p_{\min},p_{\max}]$，则模型预测值满足
+\begin{equation}
+\log_{10}\hat p_c
+=
+\log_{10}(p_{\min})
++
+u\Bigl(
+\log_{10}(p_{\max})-\log_{10}(p_{\min})
+\Bigr),
+\end{equation}
+从而可得模型预测的临界迁移概率
+\begin{equation}
+\hat p_c
+=
+10^{\,\log_{10}\hat p_c}.
+\end{equation}
+
+因此，在 Figure~3A 中，不同曲线对应的竖虚线表示的是不同耦合强度 $\alpha$ 条件下模型所预测的临界迁移概率 $\hat p_c(\alpha)$。
+
+\subsubsection{方法说明}
+
+需要指出的是，无论是耦合强度阈值 $\alpha_c$，还是迁移概率阈值 $p_c(\alpha)$，本文均未直接采用解析表达式进行求解，而是首先通过随机动力学仿真获得经验阈值，再利用图神经网络学习从“网络结构--动力学特征”到临界参数的映射关系。其中，$\alpha_c$ 用于描述系统达到全局传播所需的临界耦合条件，而 $p_c(\alpha)$ 则用于描述在给定耦合强度条件下，系统发生跨社区全局传播所需的最小迁移概率。该方法既保留了动力学仿真的物理含义，又兼顾了图神经网络在复杂结构条件下的高效近似能力。
+
+\end{document}

@@ -1,0 +1,45 @@
+{
+  "experiment": "baseline",
+  "records": [
+    {
+      "name": "MetaGNN\u4f18\u5316\u7248",
+      "global_mae": 0.003028520872087647,
+      "global_rmse": 0.004637605926661318,
+      "global_r2": 0.25168640630616235,
+      "global_pearson": 0.5854875932319652
+    },
+    {
+      "name": "\u7d27\u51d1MLP",
+      "global_mae": 0.003762554267746492,
+      "global_rmse": 0.00503326745799314,
+      "global_r2": 0.11855348102340624,
+      "global_pearson": 0.5444806283526048
+    },
+    {
+      "name": "Ridge\u56de\u5f52",
+      "global_mae": 0.0040696728902806555,
+      "global_rmse": 0.005224623660653214,
+      "global_r2": 0.05025727493575405,
+      "global_pearson": 0.6008902443969386
+    },
+    {
+      "name": "\u5747\u503c\u57fa\u7ebf",
+      "global_mae": 0.004454395099174596,
+      "global_rmse": 0.005388334329160195,
+      "global_r2": -0.01019454455922264,
+      "global_pearson": 0.0
+    },
+    {
+      "name": "\u7ebf\u6027\u56de\u5f52",
+      "global_mae": 0.005213112517281338,
+      "global_rmse": 0.00860274304665422,
+      "global_r2": -1.5749562371006345,
+      "global_pearson": 0.30028670106228067
+    }
+  ],
+  "figure_files": [
+    "runs\\sir_threshold_1000\\exp4_baseline_n60_h128_e160\\experiment4_baseline.png",
+    "runs\\sir_threshold_1000\\exp4_baseline_n60_h128_e160\\experiment4_baseline.pdf",
+    "runs\\sir_threshold_1000\\exp4_baseline_n60_h128_e160\\experiment4_baseline.json"
+  ]
+}

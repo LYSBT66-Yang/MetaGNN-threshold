@@ -1,0 +1,31 @@
+{
+  "experiment": "accuracy",
+  "train_target": "p",
+  "test_metrics": {
+    "global_mae": 0.0029376353003626025,
+    "global_rmse": 0.004044559121484858,
+    "global_r2": 0.5727979532554208,
+    "global_pearson": 0.820733048130672
+  },
+  "threshold_comparison": {
+    "global_mae": 0.0029376353003626025,
+    "global_rmse": 0.004044559121484858,
+    "global_r2": 0.5727979532554208,
+    "global_pearson": 0.820733048130672
+  },
+  "parity_files": [
+    "runs\\sir_threshold_1000\\exp1_accuracy_n80_h128_e200\\experiment1_parity.png",
+    "runs\\sir_threshold_1000\\exp1_accuracy_n80_h128_e200\\experiment1_parity.pdf",
+    "runs\\sir_threshold_1000\\exp1_accuracy_n80_h128_e200\\experiment1_parity.json"
+  ],
+  "parity_by_alpha_files": [
+    "runs\\sir_threshold_1000\\exp1_accuracy_n80_h128_e200\\experiment1_parity_by_alpha.png",
+    "runs\\sir_threshold_1000\\exp1_accuracy_n80_h128_e200\\experiment1_parity_by_alpha.pdf",
+    "runs\\sir_threshold_1000\\exp1_accuracy_n80_h128_e200\\experiment1_parity_by_alpha.json"
+  ],
+  "alpha_error_files": [
+    "runs\\sir_threshold_1000\\exp1_accuracy_n80_h128_e200\\experiment1_alpha_error.png",
+    "runs\\sir_threshold_1000\\exp1_accuracy_n80_h128_e200\\experiment1_alpha_error.pdf",
+    "runs\\sir_threshold_1000\\exp1_accuracy_n80_h128_e200\\experiment1_alpha_error.json"
+  ]
+}

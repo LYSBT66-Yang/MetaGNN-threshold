@@ -1,0 +1,37 @@
+{
+  "experiment": "figure3_reconstruction",
+  "figure_files": [
+    "E:\\develop\\MetaGNN-Threshold\\runs\\sir_threshold_1000\\exp5_figure3_precritical_excess\\experiment5_figure3.png",
+    "E:\\develop\\MetaGNN-Threshold\\runs\\sir_threshold_1000\\exp5_figure3_precritical_excess\\experiment5_figure3.pdf",
+    "E:\\develop\\MetaGNN-Threshold\\runs\\sir_threshold_1000\\exp5_figure3_precritical_excess\\experiment5_figure3.json"
+  ],
+  "threshold_records": [
+    {
+      "alpha": 0.6,
+      "predicted_threshold": 0.004827759734163647,
+      "empirical_threshold": 0.005758707552564954,
+      "abs_error": 0.0009309478184013073
+    },
+    {
+      "alpha": 0.8,
+      "predicted_threshold": 0.0030572902069336315,
+      "empirical_threshold": 0.004415030324668875,
+      "abs_error": 0.001357740117735243
+    },
+    {
+      "alpha": 1.0,
+      "predicted_threshold": 0.0021786263816512483,
+      "empirical_threshold": 0.003864239884660014,
+      "abs_error": 0.0016856135030087656
+    }
+  ],
+  "summary": {
+    "mean_abs_error": 0.001324767146381772,
+    "max_abs_error": 0.0016856135030087656
+  },
+  "threshold_compare_files": [
+    "E:\\develop\\MetaGNN-Threshold\\runs\\sir_threshold_1000\\exp5_figure3_precritical_excess\\experiment5_thresholds.png",
+    "E:\\develop\\MetaGNN-Threshold\\runs\\sir_threshold_1000\\exp5_figure3_precritical_excess\\experiment5_thresholds.pdf",
+    "E:\\develop\\MetaGNN-Threshold\\runs\\sir_threshold_1000\\exp5_figure3_precritical_excess\\experiment5_thresholds.json"
+  ]
+}
